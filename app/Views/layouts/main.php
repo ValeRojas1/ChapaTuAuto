@@ -26,10 +26,10 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/ChapaTuAuto/public/index.php?url=solicitudes"><?= (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin') ? 'Solicitudes' : 'Mis Solicitudes' ?></a>
                     </li>
-                    <?php if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin'): ?>
                     <li class="nav-item">
                         <a class="nav-link" href="/ChapaTuAuto/public/index.php?url=vehiculos">Vehículos</a>
                     </li>
+                    <?php if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin'): ?>
                     <li class="nav-item">
                         <a class="nav-link" href="/ChapaTuAuto/public/index.php?url=asignaciones">Asignaciones</a>
                     </li>
