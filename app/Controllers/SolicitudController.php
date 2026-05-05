@@ -17,7 +17,11 @@ class SolicitudController {
     public function index() {
         if (!isset($_SESSION['usuario_id'])) exit(header('Location: /ChapaTuAuto/public/index.php?url=auth/login'));
         
-        $solicitudes = $this->solicitudModel->obtenerPorUsuario($_SESSION['usuario_id']); 
+        if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin') {
+            $solicitudes = $this->solicitudModel->obtenerTodos();
+        } else {
+            $solicitudes = $this->solicitudModel->obtenerPorUsuario($_SESSION['usuario_id']); 
+        }
 
         ob_start();
         require '../app/Views/solicitudes/index.php';
@@ -118,7 +122,7 @@ class SolicitudController {
         
         $solicitud = $this->solicitudModel->obtenerPorId($id);
         
-        if ($solicitud && $solicitud['usuario_id'] == $_SESSION['usuario_id']) {
+        if ($solicitud && ($solicitud['usuario_id'] == $_SESSION['usuario_id'] || (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin'))) {
             if ($solicitud['estado'] !== 'cancelada') {
                 $this->solicitudModel->actualizarEstado($id, 'cancelada');
                 require_once '../app/Models/Asignacion.php';

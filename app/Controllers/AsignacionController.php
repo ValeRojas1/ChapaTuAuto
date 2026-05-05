@@ -16,6 +16,10 @@ class AsignacionController {
 
     public function index() {
         if (!isset($_SESSION['usuario_id'])) exit(header('Location: /ChapaTuAuto/public/index.php?url=auth/login'));
+        if (!isset($_SESSION['rol']) || $_SESSION['rol'] !== 'admin') {
+            $_SESSION['flash_error'] = 'Acceso denegado. Requiere rol de administrador.';
+            exit(header('Location: /ChapaTuAuto/public/index.php?url=solicitudes'));
+        }
 
         $solicitudes = $this->solicitudModel->obtenerPendientes();
         

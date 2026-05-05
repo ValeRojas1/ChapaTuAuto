@@ -11,25 +11,29 @@
 <body class="bg-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
         <div class="container">
-            <a class="navbar-brand" href="/ChapaTuAuto/public/index.php?url=dashboard">ChapaTuAuto</a>
+            <a class="navbar-brand" href="/ChapaTuAuto/public/index.php?url=<?= (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin') ? 'dashboard' : 'solicitudes' ?>">ChapaTuAuto</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <?php if (isset($_SESSION['usuario_id'])): ?>
                 <ul class="navbar-nav me-auto">
+                    <?php if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin'): ?>
                     <li class="nav-item">
                         <a class="nav-link" href="/ChapaTuAuto/public/index.php?url=dashboard">Dashboard</a>
                     </li>
+                    <?php endif; ?>
                     <li class="nav-item">
-                        <a class="nav-link" href="/ChapaTuAuto/public/index.php?url=solicitudes">Mis Solicitudes</a>
+                        <a class="nav-link" href="/ChapaTuAuto/public/index.php?url=solicitudes"><?= (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin') ? 'Solicitudes' : 'Mis Solicitudes' ?></a>
                     </li>
+                    <?php if (isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin'): ?>
                     <li class="nav-item">
                         <a class="nav-link" href="/ChapaTuAuto/public/index.php?url=vehiculos">Vehículos</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/ChapaTuAuto/public/index.php?url=asignaciones">Asignaciones</a>
                     </li>
+                    <?php endif; ?>
                 </ul>
                 <ul class="navbar-nav align-items-center">
                     <li class="nav-item">

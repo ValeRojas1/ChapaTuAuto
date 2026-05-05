@@ -37,6 +37,15 @@ class Solicitud {
         return $stmt->fetchAll();
     }
 
+    public function obtenerTodos() {
+        $stmt = $this->db->query("SELECT s.*, u.nombre as usuario_nombre, p.nombre as destino_nombre 
+            FROM solicitudes s 
+            LEFT JOIN usuarios u ON s.usuario_id = u.id 
+            LEFT JOIN puntos_destino p ON s.punto_destino_id = p.id 
+            ORDER BY s.fecha_viaje DESC");
+        return $stmt->fetchAll();
+    }
+
     public function obtenerPorId($id) {
         $stmt = $this->db->prepare("SELECT s.*, u.nombre as usuario_nombre, p.nombre as destino_nombre 
             FROM solicitudes s 
